@@ -23,14 +23,12 @@ in
     amfora
     firefox
 
-    aseprite
     pinta
 
     ffmpeg
     wine
     obexftp
     btop
-    glances
 
     file
     xorriso
