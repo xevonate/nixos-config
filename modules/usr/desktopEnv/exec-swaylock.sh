@@ -1,0 +1,23 @@
+#!/usr/bin/env sh
+exec swaylock -f \
+    --screenshots \
+    --effect-blur 7x5 \
+    --effect-vignette 0.5:0.5 \
+    --clock \
+    --timestr %H:%M \
+    --datestr %d.%m.%Y \
+    --indicator-idle-visible \
+    --fade-in 0.2 \
+    --text-color e0def4ff \
+    --text-clear-color ebbcbaff \
+    --text-ver-color c4a7e7ff \
+    --text-wrong-color eb6f92ff \
+    --inside-color 191724cc \
+    --ring-color 26233aff \
+    --ring-clear-color f6c177ff \
+    --ring-ver-color c4a7e7ff \
+    --ring-wrong-color eb6f92ff \
+    --key-hl-color ebbcbaff \
+    --bs-hl-color eb6f92ff \
+    --line-color 00000000 \
+    --separator-color 00000000

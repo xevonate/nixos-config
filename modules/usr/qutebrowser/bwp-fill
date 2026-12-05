@@ -1,0 +1,22 @@
+#!/usr/bin/env bash
+
+entry="${1:-}"
+if [ -z "$entry" ]; then
+  host="${QUTE_URL#*://}"
+  host="${host%%[/:?#]*}"
+  entry="${host#www.}"
+fi
+
+out="$(mktemp -p "${XDG_RUNTIME_DIR:-/tmp}" bwp.XXXXXX)"
+trap 'rm -f "$out"' EXIT
+
+alacritty --class bwp-prompt -e sh -c 'bwp "$1" > "$2"' _ "$entry" "$out"
+
+pass="$(cat "$out")"
+if [ -z "$pass" ]; then
+  echo "message-error 'error: could not recieve entry for: ${entry}'" >> "$QUTE_FIFO"
+  exit 1
+fi
+
+printf 'insert-text -- %s\n' "$pass" >> "$QUTE_FIFO"
+

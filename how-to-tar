@@ -1,0 +1,2 @@
+Compression:   tar -czvf arch.tar.gz dir/
+Decompression: tar -xzvf arch.tar.gz
