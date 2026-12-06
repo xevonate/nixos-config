@@ -15,7 +15,7 @@
 
   outputs = { nixpkgs, home-manager, sops-nix, ... }:
   let
-    mkHost = import ./factory { inherit nixpkgs home-manager; };
+    mkHost = import ./mkHost { inherit nixpkgs home-manager; };
   in {
     nixosConfigurations.installer = import ./mkInstaller { inherit nixpkgs; };
 
