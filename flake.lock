@@ -40,7 +40,8 @@
       "inputs": {
         "home-manager": "home-manager",
         "nixpkgs": "nixpkgs",
-        "sops-nix": "sops-nix"
+        "sops-nix": "sops-nix",
+        "wallpapers": "wallpapers"
       }
     },
     "sops-nix": {
@@ -60,6 +61,22 @@
       "original": {
         "owner": "Mic92",
         "repo": "sops-nix",
+        "type": "github"
+      }
+    },
+    "wallpapers": {
+      "flake": false,
+      "locked": {
+        "lastModified": 1795881549,
+        "narHash": "sha256-Kx1WD5/boJDnIpKInsy1Q5j3FfSmty4DsA76qUc5jz4=",
+        "owner": "rose-pine",
+        "repo": "wallpapers",
+        "rev": "5231136a4c03c027bad61f9a9d775f23feb1e5d9",
+        "type": "github"
+      },
+      "original": {
+        "owner": "rose-pine",
+        "repo": "wallpapers",
         "type": "github"
       }
     }

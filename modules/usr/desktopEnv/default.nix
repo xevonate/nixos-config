@@ -1,4 +1,4 @@
-{ pkgs, ... }:
+{ cfg, pkgs, ... }:
 {
   wayland.windowManager.sway = {
     enable = true;
@@ -26,5 +26,5 @@
     (pkgs.writeShellScriptBin "exec-swaylock" (builtins.readFile ./exec-swaylock.sh))
   ];
 
-  home.file.".config/sway/wallpaper".source = ./wallpaper;
+  home.file.".config/sway/wallpaper".source = cfg.desktopEnv.wallpaper;
 }

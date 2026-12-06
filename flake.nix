@@ -11,9 +11,13 @@
       url = "github:Mic92/sops-nix";
       inputs.nixpkgs.follows = "nixpkgs";
     };
+    wallpapers = {
+        url = "github:rose-pine/wallpapers";
+        flake = false;
+    };
   };
 
-  outputs = { nixpkgs, home-manager, sops-nix, ... }:
+  outputs = { nixpkgs, home-manager, sops-nix, wallpapers, ... }:
   let
     mkHost = import ./mkHost { inherit nixpkgs home-manager; };
   in {
@@ -25,6 +29,7 @@
       homeStateVersion  = "26.11";
       networking.enable = true;
       desktopEnv.enable = true;
+      desktopEnv.wallpaper = "${wallpapers}/manga/the-strongest.jpeg";
       bw.enable   = true;
       tlp.enable   = true;
       sshAgent.enable = true;
@@ -37,6 +42,7 @@
       homeStateVersion  = "26.11";
       networking.enable = true;
       desktopEnv.enable = true;
+      desktopEnv.wallpaper = "${wallpapers}/manga/K2.jpeg";
       bw.enable = true;
       tlp.enable = true;
       sshAgent.enable = true;
