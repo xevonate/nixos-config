@@ -46,6 +46,7 @@
       bw.enable = true;
       tlp.enable = true;
       sshAgent.enable = true;
+      steam.enable = false;
     };
 
   };
