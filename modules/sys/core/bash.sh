@@ -3,24 +3,29 @@ export SSH_AUTH_SOCK="$XDG_RUNTIME_DIR/ssh-agent"
 nrbld() {
   local repo="$HOME/nixos-config"
   local action=""
-  local do_gc=0 do_flake_update=0 do_pull=0 do_push=0
+  local do_gc=0 do_flake_update=0 do_pull=0 do_push=0 iso=0
   local opt OPTIND=1
+  local host
+  host="$(hostname -s)"
+
   local usage='nrbld
--s [switch]
--t [test]
--d [dry-run]
 -l [pull --rebase before]
+-u [flake update]
+-i [build installer iso]
+-d [dry-run]
+-t [test]
+-s [switch]
 -p [commit + push after]
 -g [collect garbage afterwards]
--u [flake update]
 -h [help]'
 
-  while getopts ":hstdgulp" opt; do
+  while getopts ":hstdgulpi" opt; do
     case "$opt" in
       h)  echo "$usage"; return 0;;
       s)  action="switch";;
       t)  action="test";;
       d)  action="dry-run";;
+      i)  iso=1;;
       g)  do_gc=1;;
       l)  do_pull=1;;
       p)  do_push=1;;
@@ -38,15 +43,33 @@ nrbld() {
     nix flake update --flake "$repo" || return 1
   fi
 
-  if [ -n "$action" ]; then
+  if [ "$iso" -eq 1 ]; then
+
+    if [ -n "$action" ]; then
+      echo "nrbld: -i is not allowed with -s/-t/-d" >&2
+      return 1
+    fi
+
     git -C "$repo" add -A || return 1
-    sudo nixos-rebuild "$action" --flake "${repo}#${HOSTNAME}" || return 1
+
+    (cd "$repo" && nixos-rebuild build-image --flake "${repo}#installer" --image-variant iso-installer) || return 1
+    echo "nrbld: image in $repo/result" >&2
+
+  elif [ -n "$action" ]; then
+
+    if [ "$host" = "installer" ]; then
+      echo "nrbld: for hostname='$host', '$action' is forbidden" >&2
+      return 1
+    fi
+
+    git -C "$repo" add -A || return 1
+    sudo nixos-rebuild "$action" --flake "${repo}#${host}" || return 1
   fi
 
   if [ "$do_push" -eq 1 ]; then
     git -C "$repo" add -A || return 1
     git -C "$repo" diff --cached --quiet \
-      || git -C "$repo" commit -m "nrbld: ${HOSTNAME} $(date -Iseconds)" \
+      || git -C "$repo" commit -m "nrbld: ${host} $(date -Iseconds)" \
       || return 1
     git -C "$repo" pull --rebase \
       && git -C "$repo" push \

@@ -17,6 +17,8 @@
   let
     mkHost = import ./factory { inherit nixpkgs home-manager; };
   in {
+    nixosConfigurations.installer = import ./mkInstaller { inherit nixpkgs; };
+
     nixosConfigurations.everest = mkHost {
       hostCfg = ./hosts/everest/configuration.nix;
       keyboard = { layout = "gb"; compose = "ralt"; };
