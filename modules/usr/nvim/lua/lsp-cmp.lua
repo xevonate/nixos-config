@@ -60,7 +60,19 @@ local function setup_lsp_servers()
     filetypes = { "c", "cpp", "objc", "objcpp" },
     root_markers = { "compile_commands.json", "meson.build", ".clangd", ".git" },
   })
+
+  vim.api.nvim_create_autocmd("BufWritePre", {
+    pattern = { "*.c", "*.cpp", "*.h", "*.hpp", "*.cc", "*.hh", "*.m", "*.mm" },
+    callback = function()
+      if #vim.lsp.get_clients({ bufnr = 0, name = "clangd" }) > 0 then
+        vim.lsp.buf.format({ async = false })
+      end
+    end,
+  })
+
   vim.lsp.enable("clangd")
+
+  -- 
 
   vim.lsp.config("nixd", {
     capabilities = require("cmp_nvim_lsp").default_capabilities(),
@@ -73,7 +85,17 @@ local function setup_lsp_servers()
       },
     },
   })
+
+  vim.api.nvim_create_autocmd("BufWritePre", {
+  pattern = "*.nix",
+  callback = function()
+    vim.lsp.buf.format({ async = false })
+    end,
+  })
+
   vim.lsp.enable("nixd")
+
+  --
 
   vim.lsp.config("lua_ls", {
     capabilities = require("cmp_nvim_lsp").default_capabilities(),
@@ -97,7 +119,15 @@ local function setup_lsp_servers()
       },
     },
   })
+
+  require("conform").setup({
+    formatters_by_ft = { lua = { "stylua" } },
+    format_on_save = { timeout_ms = 500, lsp_format = "fallback" },
+  })
+
   vim.lsp.enable("lua_ls")
+
+  --
 
   vim.lsp.config("rust_analyzer", {
     capabilities = require("cmp_nvim_lsp").default_capabilities(),
@@ -127,28 +157,46 @@ local function setup_lsp_servers()
       },
     },
   })
+
+  vim.api.nvim_create_autocmd("BufWritePre", {
+    pattern = "*.rs",
+    callback = function()
+      if #vim.lsp.get_clients({ bufnr = 0, name = "rust_analyzer" }) > 0 then
+        vim.lsp.buf.format({ async = false })
+      end
+    end,
+  })
+
   vim.lsp.enable("rust_analyzer")
 
-  vim.lsp.config("pyright", {
+  --
+
+  vim.lsp.config("ruff", {
     capabilities = require("cmp_nvim_lsp").default_capabilities(),
-    cmd = { "pyright-langserver", "--stdio" },
+    cmd = { "ruff", "server" },
     filetypes = { "python" },
-    root_markers = { "pyproject.toml", "setup.py", "setup.cfg", "requirements.txt", ".git" },
-    settings = {
-      python = {
-        analysis = {
-          autoSearchPaths = true,
-          useLibraryCodeForTypes = true,
-          diagnosticMode = "workspace",
-        },
-      },
-    },
+    root_markers = { "pyproject.toml", "ruff.toml", ".ruff.toml", ".git" },
+    on_attach = function(client)
+      client.server_capabilities.hoverProvider = false
+    end,
   })
-  vim.lsp.enable("pyright")
+
+  vim.api.nvim_create_autocmd("BufWritePre", {
+    pattern = "*.py",
+    callback = function()
+      if #vim.lsp.get_clients({ bufnr = 0, name = "ruff" }) > 0 then
+        vim.lsp.buf.format({ async = false })
+      end
+    end,
+  })
+
+  vim.lsp.enable("ruff")
+
+  --
 
   vim.lsp.config("jdtls", {
     capabilities = require("cmp_nvim_lsp").default_capabilities(),
-    -- Komenda startowa dostarczana przez pakiet jdt-language-server z Nix
+
     cmd = { "jdtls" },
     filetypes = { "java" },
     root_markers = { "pom.xml", "build.gradle", ".git" },

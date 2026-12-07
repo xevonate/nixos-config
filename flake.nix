@@ -12,42 +12,56 @@
       inputs.nixpkgs.follows = "nixpkgs";
     };
     wallpapers = {
-        url = "github:rose-pine/wallpapers";
-        flake = false;
+      url = "github:rose-pine/wallpapers";
+      flake = false;
     };
   };
 
-  outputs = { nixpkgs, home-manager, sops-nix, wallpapers, ... }:
-  let
-    mkHost = import ./mkHost { inherit nixpkgs home-manager; };
-  in {
-    nixosConfigurations.installer = import ./mkInstaller { inherit nixpkgs; };
+  outputs =
+    {
+      nixpkgs,
+      home-manager,
+      sops-nix,
+      wallpapers,
+      ...
+    }:
+    let
+      mkHost = import ./mkHost { inherit nixpkgs home-manager; };
+    in
+    {
+      nixosConfigurations.installer = import ./mkInstaller { inherit nixpkgs; };
 
-    nixosConfigurations.everest = mkHost {
-      hostCfg = ./hosts/everest/configuration.nix;
-      keyboard = { layout = "gb"; compose = "ralt"; };
-      homeStateVersion  = "26.11";
-      networking.enable = true;
-      desktopEnv.enable = true;
-      desktopEnv.wallpaper = "${wallpapers}/manga/the-strongest.jpeg";
-      bw.enable   = true;
-      tlp.enable   = true;
-      sshAgent.enable = true;
-      steam.enable = true;
+      nixosConfigurations.everest = mkHost {
+        hostCfg = ./hosts/everest/configuration.nix;
+        keyboard = {
+          layout = "gb";
+          compose = "ralt";
+        };
+        homeStateVersion = "26.11";
+        networking.enable = true;
+        desktopEnv.enable = true;
+        desktopEnv.wallpaper = "${wallpapers}/manga/the-strongest.jpeg";
+        bw.enable = true;
+        tlp.enable = true;
+        sshAgent.enable = true;
+        steam.enable = true;
+      };
+
+      nixosConfigurations.skylake = mkHost {
+        hostCfg = ./hosts/skylake/configuration.nix;
+        keyboard = {
+          layout = "de";
+          compose = "rctrl";
+        };
+        homeStateVersion = "26.11";
+        networking.enable = true;
+        desktopEnv.enable = true;
+        desktopEnv.wallpaper = "${wallpapers}/manga/K2.jpeg";
+        bw.enable = true;
+        tlp.enable = true;
+        sshAgent.enable = true;
+        steam.enable = false;
+      };
+
     };
-
-    nixosConfigurations.skylake = mkHost {
-      hostCfg = ./hosts/skylake/configuration.nix;
-      keyboard = { layout = "de"; compose = "rctrl"; };
-      homeStateVersion  = "26.11";
-      networking.enable = true;
-      desktopEnv.enable = true;
-      desktopEnv.wallpaper = "${wallpapers}/manga/K2.jpeg";
-      bw.enable = true;
-      tlp.enable = true;
-      sshAgent.enable = true;
-      steam.enable = false;
-    };
-
-  };
 }

@@ -2,13 +2,18 @@
 
   extraPackages = with pkgs; [
     clang-tools
+
     nixd
     nixfmt
+    
     lua-language-server
     stylua
+    
     rust-analyzer  
     rustfmt
-    pyright            
+     
+    ruff
+
     jdt-language-server
   ];
 
@@ -22,7 +27,7 @@
     luasnip
     cmp_luasnip
     friendly-snippets
-
+    conform-nvim
     # nvim-dap
   ];
 
