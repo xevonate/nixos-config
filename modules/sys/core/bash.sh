@@ -1,5 +1,7 @@
 export SSH_AUTH_SOCK="$XDG_RUNTIME_DIR/ssh-agent"
 
+wsearch() { w3m "https://lite.duckduckgo.com/lite/?q=$(printf '%s' "$*" | sed 's/ /+/g')"; }
+
 nrbld() {
   local repo="$HOME/nixos-config"
   local action=""

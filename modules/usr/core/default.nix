@@ -19,8 +19,7 @@ in
     vlc
     qemu
 
-    bombadillo
-    amfora
+    w3m
     firefox
 
     pinta

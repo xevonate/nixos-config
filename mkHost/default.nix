@@ -17,13 +17,13 @@ lib.nixosSystem {
       home-manager.users.xevonate.imports = [
         ../modules/usr/core
       ]
-      ++ lib.optional cfg.desktopEnv.enable ../modules/usr/desktopEnv
-      ++ lib.optional cfg.bw.enable ../modules/usr/bw
-      ++ lib.optional cfg.sshAgent.enable ../modules/usr/sshAgent;
+      ++ lib.optional (cfg.desktopEnv.enable or false) ../modules/usr/desktopEnv
+      ++ lib.optional (cfg.bw.enable or false) ../modules/usr/bw
+      ++ lib.optional (cfg.sshAgent.enable or false) ../modules/usr/sshAgent;
     }
   ]
-  ++ lib.optional cfg.networking.enable ../modules/sys/networking
-  ++ lib.optional cfg.desktopEnv.enable ../modules/sys/desktopEnv
-  ++ lib.optional cfg.tlp.enable ../modules/sys/tlp
-  ++ lib.optional cfg.steam.enable ../modules/sys/steam;
+  ++ lib.optional (cfg.networking.enable or false) ../modules/sys/networking
+  ++ lib.optional (cfg.desktopEnv.enable or false) ../modules/sys/desktopEnv
+  ++ lib.optional (cfg.tlp.enable or false) ../modules/sys/tlp
+  ++ lib.optional (cfg.steam.enable or false) ../modules/sys/steam;
 }
