@@ -8,9 +8,7 @@ in
   home.stateVersion = cfg.homeStateVersion;
 
   imports = [
-    #../kitty
     ../alacritty
-    ../qutebrowser
     ../nvim
   ];
 

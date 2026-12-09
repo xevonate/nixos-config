@@ -1,4 +1,4 @@
-{ pkgs, ... }: {
+{ cfg, pkgs, ... }: {
   programs.tmux = {
     enable = true;
     extraConfig = builtins.readFile ./tmux.conf;
@@ -16,7 +16,10 @@
   users.users.root.hashedPassword = "!";
   users.users.xevonate = {
     isNormalUser = true;
-    extraGroups = [ "wheel" "networkmanager" ];
+    extraGroups = [
+      "wheel"
+      "networkmanager"
+    ];
     initialPassword = "xevonate";
   };
 
@@ -34,7 +37,7 @@
   time.timeZone = "Europe/Warsaw";
   i18n.defaultLocale = "en_GB.UTF-8";
 
-  programs.bash.interactiveShellInit = builtins.readFile ./bash.sh;
+  programs.bash.interactiveShellInit = builtins.readFile ./scripts.sh;
 
   environment.systemPackages = with pkgs; [
     vim

@@ -19,7 +19,8 @@ lib.nixosSystem {
       ]
       ++ lib.optional (cfg.desktopEnv.enable or false) ../modules/usr/desktopEnv
       ++ lib.optional (cfg.bw.enable or false) ../modules/usr/bw
-      ++ lib.optional (cfg.sshAgent.enable or false) ../modules/usr/sshAgent;
+      ++ lib.optional (cfg.sshAgent.enable or false) ../modules/usr/sshAgent
+      ++ lib.optional (cfg.qutebrowser.enable or false) ../modules/usr/qutebrowser;
     }
   ]
   ++ lib.optional (cfg.networking.enable or false) ../modules/sys/networking
