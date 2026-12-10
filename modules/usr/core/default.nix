@@ -12,25 +12,30 @@ in
     ../nvim
   ];
 
-  home.packages = with pkgs; [
-    feh
-    vlc
-    qemu
+  home.packages =
+    with pkgs;
+    [
+      wine
+      qemu
+      w3m
 
-    w3m
-    firefox
+      feh
+      ffmpeg
+      btop
 
-    pinta
-
-    ffmpeg
-    wine
-    obexftp
-    btop
-
-    file
-    xorriso
-    libreoffice
-  ];
+      file
+      xorriso
+    ]
+    ++ (
+      if ((cfg.desktopEnv.officeApps or false) && (cfg.desktopEnv.enable or false)) then
+        [
+          libreoffice
+          vlc
+          pinta
+        ]
+      else
+        [ ]
+    );
 
   programs.git = {
     enable = true;

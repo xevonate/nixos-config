@@ -13,7 +13,7 @@
     default = 0;
   };
 
-  networking.hostName = "skylake";
+  networking.hostName = "k2";
   console.keyMap = "de-latin1";
 
   hardware.graphics = {

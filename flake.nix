@@ -41,6 +41,7 @@
         networking.enable = true;
         desktopEnv.enable = true;
         desktopEnv.wallpaper = "${wallpapers}/manga/the-strongest.jpeg";
+        desktopEnv.officeApps = true;
         bw.enable = true;
         tlp.enable = true;
         sshAgent.enable = true;
@@ -48,8 +49,8 @@
         steam.enable = true;
       };
 
-      nixosConfigurations.skylake = mkHost {
-        hostCfg = ./hosts/skylake/configuration.nix;
+      nixosConfigurations.k2 = mkHost {
+        hostCfg = ./hosts/k2/configuration.nix;
         keyboard = {
           layout = "de";
           compose = "rctrl";
