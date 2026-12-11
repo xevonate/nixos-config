@@ -61,6 +61,7 @@
         desktopEnv.wallpaper = "${wallpapers}/manga/K2.jpeg";
         bw.enable = true;
         tlp.enable = true;
+        qutebrowser.enable = true;
         sshAgent.enable = true;
       };
     };
