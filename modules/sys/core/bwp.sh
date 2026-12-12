@@ -1,13 +1,18 @@
-#!/usr/bin/env bash
-entry="${1:?usage: bwp <entry-name>}"
-echo "bwp will ask for: $entry" >&2
+#!/usr/bin/env bash 
 
-session="$(bw unlock --raw)" && [ -n "$session" ] || exit 1
+entry="${1:?usage: bwp <entry-name> <timeout-in-sec;default-30>}"
+timeout=""
 
-bw sync --session "$session" >/dev/null
-bw get password "$entry" --session "$session"
-rc=$?
+if [[ $2 =~ ^[0-9]+$ ]]; then
+    timeout="${2}s"
+else 
+    timeout="30s"
+fi
 
-bw lock >/dev/null
-exit $rc
+secret="$(bwp-ask "$entry")" || exit 1
+trap 'echo "" | wl-copy; echo "bwp: clipboard cleaned"' EXIT
+printf %s "$entry" | wl-copy 
+
+echo "bwp: wl clipboard will be cleaned in ${timeout}"
+sleep $timeout 
 

@@ -61,6 +61,7 @@
     i3status
     fastfetch
 
+    (pkgs.writeShellScriptBin "bwp-ask" (builtins.readFile ./bwp-ask.sh))
     (pkgs.writeShellScriptBin "bwp" (builtins.readFile ./bwp.sh))
   ];
 

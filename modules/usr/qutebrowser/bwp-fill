@@ -10,7 +10,7 @@ fi
 out="$(mktemp -p "${XDG_RUNTIME_DIR:-/tmp}" bwp.XXXXXX)"
 trap 'rm -f "$out"' EXIT
 
-alacritty --class bwp-prompt -e sh -c 'bwp "$1" > "$2"' _ "$entry" "$out"
+alacritty --class bwp-prompt -e sh -c 'bwp-ask "$1" > "$2"' _ "$entry" "$out"
 
 pass="$(cat "$out")"
 if [ -z "$pass" ]; then
