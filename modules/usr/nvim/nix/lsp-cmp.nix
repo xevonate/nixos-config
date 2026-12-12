@@ -5,14 +5,19 @@
 
     nixd
     nixfmt
-    
+
     lua-language-server
     stylua
-    
-    rust-analyzer  
+
+    rust-analyzer
     rustfmt
-     
+
     ruff
+
+    superhtml
+    biome
+    vscode-css-languageserver
+    typescript-language-server
 
     jdt-language-server
   ];
