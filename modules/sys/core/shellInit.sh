@@ -1,4 +1,7 @@
-export SSH_AUTH_SOCK="$XDG_RUNTIME_DIR/ssh-agent"
+export GPG_TTY=$(tty)
+export SSH_AUTH_SOCK="$(gpgconf --list-dirs agent-ssh-socket)"
+gpg-connect-agent updatestartuptty /bye >/dev/null
+#export SSH_AUTH_SOCK="$XDG_RUNTIME_DIR/ssh-agent"
 
 wsearch() { w3m "https://lite.duckduckgo.com/lite/?q=$(printf '%s' "$*" | sed 's/ /+/g')"; }
 

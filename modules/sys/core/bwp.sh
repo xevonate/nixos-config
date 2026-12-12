@@ -11,7 +11,7 @@ fi
 
 secret="$(bwp-ask "$entry")" || exit 1
 trap 'echo "" | wl-copy; echo "bwp: clipboard cleaned"' EXIT
-printf %s "$entry" | wl-copy 
+printf %s "$secret" | wl-copy 
 
 echo "bwp: wl clipboard will be cleaned in ${timeout}"
 sleep $timeout 

@@ -30,14 +30,15 @@
 
   programs.gnupg.agent = {
     enable = true;
-    pinentryPackage = pkgs.pinentry-curses;
+    enableSSHSupport = true;
+    pinentryPackage = pkgs.pinentry-tty;
     settings.default-cache-ttl = 600;
   };
 
   time.timeZone = "Europe/Warsaw";
   i18n.defaultLocale = "en_GB.UTF-8";
 
-  programs.bash.interactiveShellInit = builtins.readFile ./scripts.sh;
+  programs.bash.interactiveShellInit = builtins.readFile ./shellInit.sh;
 
   environment.systemPackages = with pkgs; [
     vim
