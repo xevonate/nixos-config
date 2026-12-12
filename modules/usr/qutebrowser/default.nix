@@ -1,7 +1,7 @@
 { ... }: {
   programs.qutebrowser = {
     enable = true;
-    extraConfig = builtins.readFile ./qutebrowser.conf;
+    extraConfig = builtins.readFile ./qutebrowser.py;
   };
 
   xdg.dataFile."qutebrowser/userscripts/bwp-fill" = {

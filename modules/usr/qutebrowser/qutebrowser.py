@@ -1,9 +1,8 @@
-# qutebrowser config.py
-
-
+#!/usr/bin/env python3
 import os
 from qutebrowser.config.configfiles import ConfigAPI
 from qutebrowser.config.config import ConfigContainer
+
 config = config  # type: ConfigAPI
 c = c  # type: ConfigContainer
 
@@ -17,10 +16,10 @@ c.url.start_pages = ["https://github.com/xevonate"]
 
 # Search engines (DDG as default)
 c.url.searchengines = {
-    'DEFAULT': 'https://duckduckgo.com/?q={}',
-    'ddg':     'https://duckduckgo.com/?q={}',
-    'g':       'https://www.google.com/search?hl=en&q={}',
-    'nw':      'https://search.nixos.org/packages?channel=unstable&query={}',
+    "DEFAULT": "https://duckduckgo.com/?q={}",
+    "ddg": "https://duckduckgo.com/?q={}",
+    "g": "https://www.google.com/search?hl=en&q={}",
+    "nw": "https://search.nixos.org/packages?channel=unstable&query={}",
 }
 
 # UI tweaks
@@ -29,8 +28,8 @@ c.statusbar.show = "in-mode"
 c.tabs.show = "multiple"
 c.tabs.position = "left"
 c.tabs.width = "15%"
-c.tabs.padding = {'top': 6, 'bottom': 6, 'left': 10, 'right': 10}
-c.statusbar.padding = {'top': 4, 'bottom': 4, 'left': 8, 'right': 8}
+c.tabs.padding = {"top": 6, "bottom": 6, "left": 10, "right": 10}
+c.statusbar.padding = {"top": 4, "bottom": 4, "left": 8, "right": 8}
 
 # File picker
 c.fileselect.handler = "external"
@@ -47,10 +46,20 @@ c.fileselect.multiple_files.command = ["alacritty", "-e", "nnn", "-p", "{}"]
 # "fonts.tabs.unselected" and must be set separately.
 _font = "11pt JetBrainsMono Nerd Font"
 for _opt in [
-    "completion.entry", "completion.category", "contextmenu",
-    "debug_console", "downloads", "hints", "keyhint",
-    "messages.error", "messages.info", "messages.warning",
-    "prompts", "statusbar", "tabs.selected", "tabs.unselected",
+    "completion.entry",
+    "completion.category",
+    "contextmenu",
+    "debug_console",
+    "downloads",
+    "hints",
+    "keyhint",
+    "messages.error",
+    "messages.info",
+    "messages.warning",
+    "prompts",
+    "statusbar",
+    "tabs.selected",
+    "tabs.unselected",
 ]:
     config.set(f"fonts.{_opt}", _font)
 
@@ -75,7 +84,7 @@ c.qt.args = [
     "enable-accelerated-2d-canvas",
     "enable-gpu-rasterization",
     "use-gl=angle",
-    "use-angle=gl",       # force ANGLE's OpenGL backend (no Vulkan)
+    "use-angle=gl",  # force ANGLE's OpenGL backend (no Vulkan)
     "ignore-gpu-blocklist",
 ]
 
@@ -115,7 +124,7 @@ config.bind("<Ctrl-k>", "tab-move -")
 config.bind("gg", "scroll-to-perc 0")
 config.bind("G", "scroll-to-perc")
 
-config.bind("gd", "download")   
+config.bind("gd", "download")
 
 config.bind("f", "hint links")
 config.bind("F", "hint links tab")
@@ -125,7 +134,7 @@ config.bind("ba", "bookmark-add")
 config.bind("bB", "set-cmd-text -s :bookmark-load -t")
 
 config.bind("T", "set-cmd-text -s :tab-select")
-config.bind("d", "tab-close")      # nadpisuje domyślne 'd' (download) — patrz gd wyżej
+config.bind("d", "tab-close")  # nadpisuje domyślne 'd' (download) — patrz gd wyżej
 config.bind("o", "cmd-set-text -s :open")
 config.bind("O", "cmd-set-text -s :open -t")
 
@@ -135,7 +144,7 @@ config.bind("<Ctrl-Shift-c>", "yank selection", mode="caret")
 config.bind("Q", "quit")
 
 # ===================================================================
-# Theme colors 
+# Theme colors
 # ===================================================================
 # Statusbar
 c.colors.statusbar.normal.bg = "#191724"
@@ -173,8 +182,18 @@ c.colors.completion.item.selected.fg = "#e0def4"
 # Privacy
 # ===================================================================
 
+c.content.blocking.method = "both"
+c.content.blocking.adblock.lists = [
+    "https://easylist.to/easylist/easylist.txt",
+    "https://easylist.to/easylist/easyprivacy.txt",
+    "https://raw.githubusercontent.com/uBlockOrigin/uAssets/master/filters/filters.txt",
+    "https://raw.githubusercontent.com/uBlockOrigin/uAssets/master/filters/privacy.txt",
+]
+
 c.content.cookies.store = False
 c.content.cookies.accept = "no-3rdparty"
+c.content.webrtc_ip_handling_policy = "default-public-interface-only"
+c.content.canvas_reading = False  # may cause problems with captcha
 
 for pattern in [
     "https://*.facebook.com",
@@ -198,5 +217,5 @@ for pattern in [
 c.completion.web_history.max_items = 0
 c.completion.open_categories = ["searchengines", "quickmarks", "bookmarks"]
 
-config.bind(',p', 'spawn --userscript bwp-fill')
-config.bind(',P', 'cmd-set-text -s :spawn --userscript bwp-fill')
+config.bind(",p", "spawn --userscript bwp-fill")
+config.bind(",P", "cmd-set-text -s :spawn --userscript bwp-fill")
