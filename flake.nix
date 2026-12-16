@@ -45,6 +45,7 @@
         bw.enable = true;
         tlp.enable = true;
         qutebrowser.enable = true;
+        bluetooth.enable = true;
         steam.enable = true;
       };
 
@@ -56,6 +57,7 @@
         };
         homeStateVersion = "26.11";
         networking.enable = true;
+        bluetooth.enable = true;
         desktopEnv.enable = true;
         desktopEnv.wallpaper = "${wallpapers}/manga/K2.jpeg";
         bw.enable = true;

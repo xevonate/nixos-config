@@ -21,10 +21,5 @@
     enable32Bit = true;
   };
 
-  hardware.bluetooth = {
-    enable = true;
-    powerOnBoot = true;
-  };
-
   system.stateVersion = "26.11";
 }

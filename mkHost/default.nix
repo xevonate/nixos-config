@@ -23,6 +23,7 @@ lib.nixosSystem {
       ++ lib.optional (cfg.qutebrowser.enable or false) ../modules/usr/qutebrowser;
     }
   ]
+  ++ lib.optional (cfg.bluetooth.enable or false) ../modules/sys/bluetooth
   ++ lib.optional (cfg.networking.enable or false) ../modules/sys/networking
   ++ lib.optional (cfg.desktopEnv.enable or false) ../modules/sys/desktopEnv
   ++ lib.optional (cfg.tlp.enable or false) ../modules/sys/tlp

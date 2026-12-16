@@ -15,11 +15,6 @@
 
   networking.hostName = "everest";
   console.keyMap = "uk";
-  
-  hardware.bluetooth = {
-    enable = true;
-    powerOnBoot = true;
-  };
 
   hardware.graphics = {
     enable = true;
