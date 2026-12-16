@@ -44,7 +44,6 @@
         desktopEnv.officeApps = true;
         bw.enable = true;
         tlp.enable = true;
-        sshAgent.enable = true;
         qutebrowser.enable = true;
         steam.enable = true;
       };
