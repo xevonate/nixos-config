@@ -1,5 +1,13 @@
 { pkgs, ... }: {
   networking.useDHCP = false;
+  networking.usePredictableInterfaceNames = false;
+
+  networking.firewall = {
+    enable = true;
+    allowedTCPPorts = [ ];
+    allowedUDPPorts = [ ];
+    allowPing = false;
+  };
 
   networking.networkmanager = {
     enable = true;
@@ -8,9 +16,8 @@
     wifi.macAddress = "random";
     ethernet.macAddress = "random";
 
-    settings.connection = {
-      "ipv6.ip6-privacy" = 2;
-    };
+    settings.connection."ipv6.ip6-privacy" = 2;
+    settings.ipv4."dhcp-send-hostname" = false;
   };
 
   networking.resolvconf.enable = false;
@@ -29,6 +36,7 @@
 
       ipv6_servers = true;
       require_dnssec = true;
+      require_nolog = true;
 
       server_names = [
         "cloudflare"

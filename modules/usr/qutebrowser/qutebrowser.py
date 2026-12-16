@@ -136,9 +136,7 @@ c.content.cookies.accept = "no-3rdparty"
 # Keep this list as short as practical.
 
 COOKIE_EXCEPTIONS = [
-    "https://*.facebook.com",
-    "https://*.fbcdn.net",
-    "https://*.messenger.com",
+    "https://accounts.google.com",
     "https://claude.ai",
     "https://*.claude.ai",
     "https://*.anthropic.com",
@@ -148,9 +146,6 @@ COOKIE_EXCEPTIONS = [
     "https://*.proton.me",
     "https://*.protonmail.com",
     "https://*.protonmail.ch",
-    "https://mail.google.com",
-    "https://accounts.google.com",
-    "https://*.google.com",
 ]
 
 for pattern in COOKIE_EXCEPTIONS:
@@ -167,7 +162,7 @@ c.content.canvas_reading = False
 # 6. DOWNLOADS / FILE PICKER
 # =====================================================================
 
-c.downloads.location.directory = "~/Downloads"
+c.downloads.location.directory = "~/downloads"
 
 c.fileselect.handler = "external"
 
