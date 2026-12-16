@@ -1,6 +1,7 @@
 { pkgs, ... }: {
   networking.useDHCP = false;
-  networking.usePredictableInterfaceNames = false;
+  networking.usePredictableInterfaceNames = true;
+  networking.nftables.enable = true;
 
   networking.firewall = {
     enable = true;
