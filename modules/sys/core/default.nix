@@ -66,6 +66,11 @@
   security.pam.enableLegacySettings = true;
 
   users.users.root.hashedPassword = "!";
+  security.sudo.wheelNeedsPassword = true;
+  security.sudo.extraConfig = ''
+    Defaults timestamp_timeout=2
+  '';
+
   users.users.xevonate = {
     isNormalUser = true;
     extraGroups = [
