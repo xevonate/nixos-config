@@ -18,6 +18,13 @@ in
       wine
       qemu
       w3m
+      amfora
+
+      (pkgs.lagrange.overrideAttrs (old: {
+        pname = "lagrange-tui-custom";
+        cmakeFlags = (old.cmakeFlags or [ ]) ++ [ "-DTUI=YES" ];
+        buildInputs = (old.buildInputs or [ ]) ++ [ pkgs.ncurses ];
+      }))
 
       feh
       ffmpeg
@@ -32,6 +39,7 @@ in
           libreoffice
           vlc
           pinta
+          firefox
         ]
       else
         [ ]

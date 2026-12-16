@@ -13,6 +13,11 @@
   };
 
   security.sudo.enable = true;
+  security.loginDefs.settings.ENCRYPT_METHOD = "YESCRYPT";
+
+  security.pam.enable = true;
+  security.pam.enableLegacySettings = true;
+
   users.users.root.hashedPassword = "!";
   users.users.xevonate = {
     isNormalUser = true;
@@ -20,7 +25,7 @@
       "wheel"
       "networkmanager"
     ];
-    initialPassword = "xevonate";
+    initialHashedPassword = "$y$j9T$2Igq.QWzBku4/O3zz/TN6.$LptMqM0qtanX9MULJ7YMxgUYLT5KhYWVnUURK/AsUrC";
   };
 
   programs.direnv = {
@@ -43,6 +48,8 @@
   environment.systemPackages = with pkgs; [
     vim
     pass
+    dmidecode
+    libxcrypt
 
     git
     curl
