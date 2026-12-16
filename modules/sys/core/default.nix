@@ -1,7 +1,52 @@
 { cfg, pkgs, ... }: {
+
   programs.tmux = {
     enable = true;
     extraConfig = builtins.readFile ./tmux.conf;
+  };
+
+  security.apparmor.enable = true;
+  security.protectKernelImage = true;
+  security.forcePageTableIsolation = true;
+  security.allowUserNamespaces = true;
+
+  boot.kernelParams = [
+    "slab_nomerge"
+    "page_poison=1"
+    "page_alloc.shuffle=1"
+    "debugfs=off"
+  ];
+
+  boot.kernel.sysctl = {
+    "kernel.kptr_restrict" = 2;
+    "kernel.dmesg_restrict" = 1;
+    "kernel.ftrace_enabled" = false;
+    "kernel.io_uring_disabled" = 2;
+
+    "net.ipv4.conf.all.rp_filter" = 1;
+    "net.ipv4.conf.default.rp_filter" = 1;
+
+    "net.ipv4.conf.all.accept_redirects" = 0;
+    "net.ipv4.conf.default.accept_redirects" = 0;
+    "net.ipv4.conf.all.send_redirects" = 0;
+    "net.ipv4.conf.default.send_redirects" = 0;
+
+    "net.ipv4.icmp_echo_ignore_broadcasts" = 1;
+  };
+
+  systemd.services.gpu-worker.serviceConfig = {
+    PrivateDevices = false;
+
+    DevicePolicy = "closed";
+
+    DeviceAllow = [
+      "/dev/dri/renderD128 rw"
+    ];
+
+    NoNewPrivileges = true;
+    ProtectSystem = "strict";
+    ProtectHome = true;
+    PrivateTmp = true;
   };
 
   nix.settings = {
@@ -10,6 +55,8 @@
       "flakes"
     ];
     auto-optimise-store = true;
+    sandbox = true;
+    allowed-users = [ "@wheel" ];
   };
 
   security.sudo.enable = true;
