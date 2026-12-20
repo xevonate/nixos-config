@@ -7,8 +7,8 @@
       url = "github:nix-community/home-manager";
       inputs.nixpkgs.follows = "nixpkgs";
     };
-    sops-nix = {
-      url = "github:Mic92/sops-nix";
+    microvm = {
+      url = "github:microvm-nix/microvm.nix";
       inputs.nixpkgs.follows = "nixpkgs";
     };
     wallpapers = {
@@ -21,48 +21,53 @@
     {
       nixpkgs,
       home-manager,
-      sops-nix,
+      microvm,
       wallpapers,
       ...
     }:
     let
-      mkHost = import ./mkHost { inherit nixpkgs home-manager; };
-    in
-    {
-      nixosConfigurations.installer = import ./mkInstaller { inherit nixpkgs; };
+      mkHost = import ./lib/mkHost.nix { inherit nixpkgs home-manager microvm; };
 
-      nixosConfigurations.everest = mkHost {
-        hostCfg = ./hosts/everest/configuration.nix;
-        keyboard = {
-          layout = "gb";
-          compose = "ralt";
-        };
+      # settings shared by all hosts
+      common = {
         homeStateVersion = "26.11";
         networking.enable = true;
+        bluetooth.enable = true;
         desktopEnv.enable = true;
-        desktopEnv.wallpaper = "${wallpapers}/manga/the-strongest.jpeg";
-        desktopEnv.officeApps = true;
         bw.enable = true;
+        emulation.enable = true;
+        wine.enable = true;
+        microvm.enable = true;
         tlp.enable = true;
         qutebrowser.enable = true;
-        bluetooth.enable = true;
-        steam.enable = true;
       };
 
-      nixosConfigurations.k2 = mkHost {
-        hostCfg = ./hosts/k2/configuration.nix;
-        keyboard = {
-          layout = "de";
-          compose = "rctrl";
+      host = settings: mkHost (nixpkgs.lib.recursiveUpdate common settings);
+    in
+    {
+      nixosConfigurations = {
+        installer = import ./lib/installer.nix { inherit nixpkgs; };
+
+        everest = host {
+          hostCfg = ./hosts/everest;
+          keyboard = {
+            layout = "gb";
+            compose = "ralt";
+            console = "uk";
+          };
+          desktopEnv.wallpaper = "${wallpapers}/manga/the-strongest.jpeg";
+          office.enable = true;
         };
-        homeStateVersion = "26.11";
-        networking.enable = true;
-        bluetooth.enable = true;
-        desktopEnv.enable = true;
-        desktopEnv.wallpaper = "${wallpapers}/manga/K2.jpeg";
-        bw.enable = true;
-        tlp.enable = true;
-        qutebrowser.enable = true;
+
+        k2 = host {
+          hostCfg = ./hosts/k2;
+          keyboard = {
+            layout = "de";
+            compose = "rctrl";
+            console = "de-latin1";
+          };
+          desktopEnv.wallpaper = "${wallpapers}/manga/K2.jpeg";
+        };
       };
     };
 }
