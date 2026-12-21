@@ -18,13 +18,17 @@
     jq
     unzip
 
+    tcpdump
     brightnessctl
     i3status
     fastfetch
   ];
 
   # drop perl from the NixOS defaults (perl, rsync, strace)
-  environment.defaultPackages = with pkgs; [ rsync strace ];
+  environment.defaultPackages = with pkgs; [
+    rsync
+    strace
+  ];
   programs.nano.enable = false;
 
   fonts.packages = with pkgs; [

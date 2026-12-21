@@ -1,6 +1,6 @@
 { pkgs, lib, ... }:
 let
-  sandbox = import ../../../lib/sandbox.nix { inherit pkgs lib; };
+  sandbox = import ../../../lib/sandbox { inherit pkgs lib; };
 in
 {
   home.packages = [

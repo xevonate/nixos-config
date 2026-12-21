@@ -1,4 +1,8 @@
-{ nixpkgs, home-manager, microvm }:
+{
+  nixpkgs,
+  home-manager,
+  microvm,
+}:
 cfg:
 let
   inherit (nixpkgs) lib;
@@ -23,7 +27,8 @@ lib.nixosSystem {
       ++ optionalModule "desktopEnv" ../modules/home/sway
       ++ optionalModule "office" ../modules/home/office
       ++ optionalModule "emulation" ../modules/home/emulation.nix
-      ++ optionalModule "qutebrowser" ../modules/home/qutebrowser;
+      ++ optionalModule "qutebrowser" ../modules/home/qutebrowser
+      ++ optionalModule "tor" ../modules/home/tor;
     }
   ]
   ++ optionalModule "bw" ../modules/system/bw
@@ -33,5 +38,6 @@ lib.nixosSystem {
   ++ optionalModule "tlp" ../modules/system/tlp.nix
   ++ optionalModule "steam" ../modules/system/steam.nix
   ++ optionalModule "wine" ../modules/system/wine.nix
-  ++ optionalModule "microvm" ../modules/system/microvm;
+  ++ optionalModule "microvm" ../modules/system/microvm
+  ++ optionalModule "tor" ../modules/system/tor;
 }

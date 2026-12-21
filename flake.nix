@@ -40,6 +40,7 @@
         microvm.enable = true;
         tlp.enable = true;
         qutebrowser.enable = true;
+        tor.enable = true;
       };
 
       host = settings: mkHost (nixpkgs.lib.recursiveUpdate common settings);

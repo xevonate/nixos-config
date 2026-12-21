@@ -1,7 +1,12 @@
-{ cfg, pkgs, lib, ... }:
+{
+  cfg,
+  pkgs,
+  lib,
+  ...
+}:
 let
   home = "/home/xevonate";
-  sandbox = import ../../lib/sandbox.nix { inherit pkgs lib; };
+  sandbox = import ../../lib/sandbox { inherit pkgs lib; };
 in
 {
   home.username = "xevonate";
@@ -24,7 +29,10 @@ in
       name = "imv";
       pkg = pkgs.imv;
       gui = true;
-      roDirs = [ "pictures" "downloads" ];
+      roDirs = [
+        "pictures"
+        "downloads"
+      ];
     })
 
     # terminal browsers: network, own config, downloads only
@@ -33,7 +41,10 @@ in
       pkg = pkgs.w3m;
       tui = true;
       net = true;
-      rwDirs = [ "downloads" ".w3m" ];
+      rwDirs = [
+        "downloads"
+        ".w3m"
+      ];
     })
     (sandbox {
       name = "amfora";
