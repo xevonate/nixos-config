@@ -3,10 +3,8 @@
   nixpkgs.config.allowUnfree = true;
 
   boot.loader.timeout = 10;
-  boot.loader.grub = {
-    device = "/dev/sda";
-    default = 0;
-  };
+  # grub.device ustawia każdy host osobno (fuji dostaje go z disko)
+  boot.loader.grub.default = 0;
 
   hardware.graphics.enable = true;
 

@@ -2,6 +2,8 @@
   nixpkgs,
   home-manager,
   microvm,
+  disko,
+  ...
 }:
 cfg:
 let
@@ -30,6 +32,23 @@ lib.nixosSystem {
       ++ optionalModule "qutebrowser" ../modules/home/qutebrowser
       ++ optionalModule "tor" ../modules/home/tor;
     }
+  ]
+  # isoOnly: host istnieje tylko jako obraz ISO
+  # (/nix/store w squashfs, root w RAM); instalacji na dysk nie ma
+  ++ lib.optionals (cfg.isoOnly or false) [
+    "${nixpkgs}/nixos/modules/installer/cd-dvd/iso-image.nix"
+    {
+      assertions = [
+        {
+          assertion = !(cfg.disko.enable or false);
+          message = "${cfg.name}: isoOnly nie łączy się z disko.enable";
+        }
+      ];
+    }
+  ]
+  ++ lib.optionals (cfg.disko.enable or false) [
+    disko.nixosModules.disko
+    ../lib/mkDisk.nix
   ]
   ++ optionalModule "bw" ../modules/system/bw
   ++ optionalModule "bluetooth" ../modules/system/bluetooth.nix

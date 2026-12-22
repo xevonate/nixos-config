@@ -11,6 +11,10 @@
       url = "github:microvm-nix/microvm.nix";
       inputs.nixpkgs.follows = "nixpkgs";
     };
+    disko = {
+      url = "github:nix-community/disko/latest";
+      inputs.nixpkgs.follows = "nixpkgs";
+    };
     wallpapers = {
       url = "github:rose-pine/wallpapers";
       flake = false;
@@ -22,11 +26,19 @@
       nixpkgs,
       home-manager,
       microvm,
+      disko,
       wallpapers,
       ...
     }:
     let
-      mkHost = import ./lib/mkHost.nix { inherit nixpkgs home-manager microvm; };
+      mkHost = import ./lib/mkHost.nix {
+        inherit
+          nixpkgs
+          home-manager
+          microvm
+          disko
+          ;
+      };
 
       # settings shared by all hosts
       common = {
@@ -50,6 +62,7 @@
         installer = import ./lib/installer.nix { inherit nixpkgs; };
 
         everest = host {
+          name = "everest";
           hostCfg = ./hosts/everest;
           keyboard = {
             layout = "gb";
@@ -61,6 +74,7 @@
         };
 
         k2 = host {
+          name = "k2";
           hostCfg = ./hosts/k2;
           keyboard = {
             layout = "de";
@@ -68,6 +82,33 @@
             console = "de-latin1";
           };
           desktopEnv.wallpaper = "${wallpapers}/manga/K2.jpeg";
+        };
+
+        fuji = host {
+          name = "fuji";
+          hostCfg = ./hosts/fuji;
+          disko = {
+            enable = true;
+            device = "/dev/disk/by-id/ata-HITACHI_HTS725016A9A364_100411PCEB04VNGJLTGC";
+          };
+          keyboard = {
+            layout = "pl";
+            compose = "ralt";
+            console = "pl";
+          };
+          desktopEnv.wallpaper = "${wallpapers}/manga/the-world-of-the-stars-and-stripes.jpeg";
+        };
+
+        rainier = host {
+          name = "rainier";
+          hostCfg = ./hosts/live;
+          isoOnly = true;
+          keyboard = {
+            layout = "pl";
+            compose = "ralt";
+            console = "pl";
+          };
+          desktopEnv.wallpaper = "${wallpapers}/manga/think-only-about-your-art.png";
         };
       };
     };

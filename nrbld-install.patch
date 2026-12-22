@@ -1,0 +1,39 @@
+diff --git a/modules/system/core/scripts/shellInit.sh b/modules/system/core/scripts/shellInit.sh
+index 33cf114..f43d7df 100644
+--- a/modules/system/core/scripts/shellInit.sh
++++ b/modules/system/core/scripts/shellInit.sh
+@@ -102,10 +102,30 @@ nrbld() {
+       return 1
+     fi
+ 
+-    # disko version from flake.lock
+-    sudo nix run --inputs-from "$repo" disko#disko-install -- \
+-      --flake "${repo}#${install_host}" \
+-      --disk "$install_host" "$dev" || return 1
++    # disko (version from flake.lock) partitions and mounts, nixos-install copies the system;
++    # disko-install is not used: its xcp copy step fails with "Read-only file system"
++    local flake="${repo}#${install_host}"
++    local mnt="/mnt/nrbld-${install_host}"
++    local disko=(sudo env DISKO_SKIP_SWAP=1 nix run --inputs-from "$repo" disko --)
++    local rc=0
++
++    # confirmation above replaces disko's own wipe check
++    "${disko[@]}" --mode destroy,format,mount --yes-wipe-all-disks \
++      --root-mountpoint "$mnt" --flake "$flake" || rc=1
++
++    if [ "$rc" -eq 0 ]; then
++      sudo nixos-install --root "$mnt" --flake "$flake" \
++        --no-root-password --no-channel-copy || rc=1
++    fi
++
++    # always unmount and deactivate LVM, so the disk can be unplugged
++    "${disko[@]}" --mode unmount --root-mountpoint "$mnt" --flake "$flake" \
++      || echo "nrbld: unmount failed, check: lsblk $dev" >&2
++
++    if [ "$rc" -ne 0 ]; then
++      echo "nrbld: installing $install_host failed" >&2
++      return 1
++    fi
+     echo "nrbld: $install_host installed on $dev" >&2
+ 
+   elif [ "$iso" -eq 1 ]; then

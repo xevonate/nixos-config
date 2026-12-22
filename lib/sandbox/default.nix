@@ -93,8 +93,12 @@ let
     done
     [ -S "$secsock" ] || { echo "${name}: security-context socket not ready" >&2; exit 1; }
 
+    # Expose the filtered socket under a plain relative name. Qt resolves an
+    # absolute WAYLAND_DISPLAY, but winit/wayland-rs (alacritty, used by the
+    # file picker) does not and fails with NoCompositor.
     args+=(
-      --setenv WAYLAND_DISPLAY "$secsock"
+      --ro-bind "$secsock" "$runtime/wayland-sandbox"
+      --setenv WAYLAND_DISPLAY wayland-sandbox
       --setenv XDG_SESSION_TYPE wayland
       --setenv QT_QPA_PLATFORM wayland
       --ro-bind-try /etc/fonts /etc/fonts # system fontconfig, same defaults as outside
