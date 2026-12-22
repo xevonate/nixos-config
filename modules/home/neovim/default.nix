@@ -1,11 +1,61 @@
-{ pkgs, lib, ... }:
+{
+  cfg,
+  pkgs,
+  lib,
+  ...
+}:
 let
-  modules = [
+  all = cfg.nvim.all or false;
+
+  # names chosen in cfg.nvim.<option>, or every known one with nvim.all;
+  # typos and lists that nvim.all would ignore are errors
+  choose =
+    option: known:
+    let
+      names = cfg.nvim.${option} or [ ];
+      unknown = lib.subtractLists known names;
+    in
+    lib.throwIf (all && cfg.nvim ? ${option})
+      "${cfg.name}: nvim.${option} has no effect with nvim.all = true, set nvim.all = false"
+      (
+        lib.throwIf (unknown != [ ])
+          "${cfg.name}: nvim.${option}: unknown ${toString unknown} (available: ${toString known})"
+          (if all then known else names)
+      );
+
+  # names for cfg.nvim.languages
+  languages = with pkgs; {
+    c = [ clang-tools ];
+    nix = [
+      nixd
+      nixfmt
+    ];
+    lua = [
+      lua-language-server
+      stylua
+    ];
+    rust = [
+      rust-analyzer
+      rustfmt
+    ];
+    python = [ ruff ];
+    web = [
+      superhtml
+      biome
+      vscode-css-languageserver
+      typescript-language-server
+    ];
+    java = [ jdt-language-server ];
+  };
+
+  # `plugin` is the name for cfg.nvim.plugins; entries without it are always loaded
+  allModules = [
     {
       name = "config";
       file = "config";
     }
     {
+      plugin = "telescope";
       name = "telescope-config";
       file = "telescope";
       plugins = with pkgs.vimPlugins; [
@@ -15,6 +65,7 @@ let
       ];
     }
     {
+      plugin = "lsp";
       name = "lsp-cmp";
       file = "lsp-cmp";
       plugins = with pkgs.vimPlugins; [
@@ -30,30 +81,12 @@ let
         conform-nvim
         # nvim-dap
       ];
-      extraPackages = with pkgs; [
-        # C/C++
-        clang-tools
-        # Nix
-        nixd
-        nixfmt
-        # Lua
-        lua-language-server
-        stylua
-        # Rust
-        rust-analyzer
-        rustfmt
-        # Python
-        ruff
-        # Web
-        superhtml
-        biome
-        vscode-css-languageserver
-        typescript-language-server
-        # Java
-        jdt-language-server
-      ];
+      extraPackages = lib.concatMap (l: languages.${l}) (
+        choose "languages" (lib.attrNames languages)
+      );
     }
     {
+      plugin = "treesitter";
       name = "treesitter-ufo";
       file = "treesitter-ufo";
       plugins = with pkgs.vimPlugins; [
@@ -76,21 +109,27 @@ let
       extraPackages = [ pkgs.tree-sitter ];
     }
     {
+      plugin = "autopairs";
       name = "autopairs";
       file = "autopairs";
       plugins = [ pkgs.vimPlugins.nvim-autopairs ];
     }
     {
+      plugin = "gitsigns";
       name = "git-signs-config";
       file = "git-signs";
       plugins = [ pkgs.vimPlugins.gitsigns-nvim ];
     }
     {
+      plugin = "rose-pine";
       name = "rose-pine-config";
       file = "rose-pine-config";
       plugins = [ pkgs.vimPlugins.rose-pine ];
     }
   ];
+
+  selected = choose "plugins" (lib.catAttrs "plugin" allModules);
+  modules = lib.filter (m: !(m ? plugin) || lib.elem m.plugin selected) allModules;
 in
 {
   programs.neovim = {

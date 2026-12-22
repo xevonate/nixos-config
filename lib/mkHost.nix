@@ -26,6 +26,7 @@ lib.nixosSystem {
       home-manager.users.xevonate.imports = [
         ../modules/home/core.nix
       ]
+      ++ optionalModule "nvim" ../modules/home/neovim
       ++ optionalModule "desktopEnv" ../modules/home/sway
       ++ optionalModule "office" ../modules/home/office
       ++ optionalModule "emulation" ../modules/home/emulation.nix

@@ -93,7 +93,9 @@ local function setup_lsp_servers()
 	vim.api.nvim_create_autocmd("BufWritePre", {
 		pattern = "*.nix",
 		callback = function()
-			vim.lsp.buf.format({ async = false })
+			if #vim.lsp.get_clients({ bufnr = 0, name = "nixd" }) > 0 then
+				vim.lsp.buf.format({ async = false })
+			end
 		end,
 	})
 

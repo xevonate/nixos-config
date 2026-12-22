@@ -52,15 +52,27 @@
         tlp.enable = true;
         qutebrowser.enable = true;
         tor.enable = true;
+        # all = true: every plugin and language; to choose, a host sets all = false
+        # and lists plugins / languages (names in modules/home/neovim)
+        nvim = {
+          enable = true;
+          all = true;
+        };
       };
 
-      host = settings: mkHost (nixpkgs.lib.recursiveUpdate common settings);
+      host =
+        {
+          common ? { },
+          ...
+        }@settings:
+        mkHost (nixpkgs.lib.recursiveUpdate common (removeAttrs settings [ "common" ]));
     in
     {
       nixosConfigurations = {
         installer = import ./lib/installer.nix { inherit nixpkgs; };
 
         everest = host {
+          inherit common;
           name = "everest";
           hostCfg = ./hosts/everest;
           homeStateVersion = "26.11";
@@ -74,6 +86,7 @@
         };
 
         k2 = host {
+          inherit common;
           name = "k2";
           hostCfg = ./hosts/k2;
           homeStateVersion = "26.11";
@@ -86,6 +99,7 @@
         };
 
         fuji = host {
+          inherit common;
           name = "fuji";
           hostCfg = ./hosts/fuji;
           homeStateVersion = "27.05";
@@ -112,6 +126,18 @@
             console = "pl";
           };
           desktopEnv.wallpaper = "${wallpapers}/manga/think-only-about-your-art.png";
+          nvim = {
+            enable = true;
+            plugins = [
+              "telescope"
+              "lsp"
+              "treesitter"
+              "autopairs"
+              "gitsigns"
+              "rose-pine"
+            ];
+            languages = [ "nix" ];
+          };
           networking.enable = true;
           bluetooth.enable = true;
           desktopEnv.enable = true;

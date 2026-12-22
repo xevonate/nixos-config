@@ -15,7 +15,6 @@ in
 
   imports = [
     ./alacritty
-    ./neovim
   ];
 
   home.packages = with pkgs; [
