@@ -42,7 +42,6 @@
 
       # settings shared by all hosts
       common = {
-        homeStateVersion = "26.11";
         networking.enable = true;
         bluetooth.enable = true;
         desktopEnv.enable = true;
@@ -64,6 +63,7 @@
         everest = host {
           name = "everest";
           hostCfg = ./hosts/everest;
+          homeStateVersion = "26.11";
           keyboard = {
             layout = "gb";
             compose = "ralt";
@@ -76,6 +76,7 @@
         k2 = host {
           name = "k2";
           hostCfg = ./hosts/k2;
+          homeStateVersion = "26.11";
           keyboard = {
             layout = "de";
             compose = "rctrl";
@@ -87,6 +88,7 @@
         fuji = host {
           name = "fuji";
           hostCfg = ./hosts/fuji;
+          homeStateVersion = "27.05";
           disko = {
             enable = true;
             device = "/dev/disk/by-id/ata-HITACHI_HTS725016A9A364_100411PCEB04VNGJLTGC";
@@ -101,7 +103,8 @@
 
         rainier = host {
           name = "rainier";
-          hostCfg = ./hosts/live;
+          hostCfg = ./hosts/rainier;
+          homeStateVersion = "27.05";
           isoOnly = true;
           keyboard = {
             layout = "pl";
@@ -109,6 +112,13 @@
             console = "pl";
           };
           desktopEnv.wallpaper = "${wallpapers}/manga/think-only-about-your-art.png";
+          networking.enable = true;
+          bluetooth.enable = true;
+          desktopEnv.enable = true;
+          bw.enable = true;
+          tlp.enable = true;
+          qutebrowser.enable = true;
+          tor.enable = true;
         };
       };
     };

@@ -44,6 +44,9 @@ lib.nixosSystem {
           message = "${cfg.name}: isoOnly nie łączy się z disko.enable";
         }
       ];
+
+      # pendrive dla `nrbld -i`; pusty = wybór z listy podłączonych dysków USB
+      system.build.isoDevice = cfg.isoDevice or "";
     }
   ]
   ++ lib.optionals (cfg.disko.enable or false) [
