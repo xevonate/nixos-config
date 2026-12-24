@@ -59,6 +59,47 @@ in
       ];
     })
 
-    pkgs.firefox
+    (sandbox {
+      name = "mullvad-browser";
+      pkg = pkgs.mullvad-browser.override {
+        extraPrefs = ''
+          pref("extensions.activeThemeID", "firefox-compact-dark@mozilla.org");
+        '';
+      };
+
+      tools = [
+        pkgs.nnn
+      ]; # external file chooser
+      gui = true;
+      audio = true;
+      net = true;
+      rwDirs = [
+        "downloads"
+        ".mullvad-browser"
+        ".cache/mullvad/mullvad-browser"
+      ];
+    })
+
+    (sandbox {
+      name = "firefox";
+      pkg = pkgs.firefox.override {
+        extraPrefs = ''
+          pref("extensions.activeThemeID", "firefox-compact-dark@mozilla.org");
+        '';
+      };
+
+      tools = [
+        pkgs.nnn
+      ]; # external file chooser
+      gui = true;
+      audio = true;
+      net = true;
+      rwDirs = [
+        "downloads"
+        ".config/mozilla"
+        ".cache/mozilla"
+      ];
+    })
+
   ];
 }
