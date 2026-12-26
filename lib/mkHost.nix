@@ -34,19 +34,15 @@ lib.nixosSystem {
       ++ optionalModule "tor" ../modules/home/tor;
     }
   ]
-  # isoOnly: host istnieje tylko jako obraz ISO
-  # (/nix/store w squashfs, root w RAM); instalacji na dysk nie ma
   ++ lib.optionals (cfg.isoOnly or false) [
     "${nixpkgs}/nixos/modules/installer/cd-dvd/iso-image.nix"
     {
       assertions = [
         {
           assertion = !(cfg.disko.enable or false);
-          message = "${cfg.name}: isoOnly nie łączy się z disko.enable";
+          message = "${cfg.name}: isoOnly XOR disko.enable";
         }
       ];
-
-      # pendrive dla `nrbld -i`; pusty = wybór z listy podłączonych dysków USB
       system.build.isoDevice = cfg.isoDevice or "";
     }
   ]
@@ -54,6 +50,7 @@ lib.nixosSystem {
     disko.nixosModules.disko
     ../lib/mkDisk.nix
   ]
+  ++ optionalModule "openssh" ../modules/system/openssh
   ++ optionalModule "bw" ../modules/system/bw
   ++ optionalModule "bluetooth" ../modules/system/bluetooth.nix
   ++ optionalModule "networking" ../modules/system/networking.nix

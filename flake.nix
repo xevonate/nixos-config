@@ -83,6 +83,7 @@
           };
           desktopEnv.wallpaper = "${wallpapers}/manga/the-strongest.jpeg";
           office.enable = true;
+          openssh.enable = true;
         };
 
         k2 = host {
